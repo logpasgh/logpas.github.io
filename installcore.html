@@ -4,76 +4,26 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Dampak Jika DirectX, .NET Runtime, JRE, dan Visual C++ Belum Terinstal di Windows — Logpas</title>
+  <link rel="icon" type="image/png" href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhBnKaVTin0DUsuNCyG2ba-cVVnc6FjnCR8J_aCpuqznE_tSnyqECA2VZuV_UsgY_VoprRBlIDj2TohDI_yq23-9ld4JP6fO7gG4ZXRm2oaeCOaoXMPaXj-6bQ3F8c8BXjowMxqwqGhCz53_I-Jw0ERqS7DejfBzjlpR9luYPBT14Phdhblm4djIngZ/s512/logpasico+3.png">
   <link rel="stylesheet" href="style.css">
   <style>
-    .post-body {
-      color: #334155;
-      font-size: 15.5px;
-      line-height: 1.75;
-    }
-    .post-body h3 {
-      color: #1e293b;
-      margin: 24px 0 12px;
-      font-size: 18px;
-    }
-    .post-body p {
-      margin-bottom: 14px;
-    }
-    .post-body ul {
-      margin: 0 0 16px 22px;
-    }
-    .post-body li {
-      margin-bottom: 8px;
-    }
-    .post-body code {
-      background-color: #f1f5f9;
-      color: #0f172a;
-      padding: 2px 6px;
-      border-radius: 4px;
-      font-family: Consolas, Monaco, monospace;
-      font-size: 13.5px;
-    }
-    /* Styling Tabel Responsif */
     .table-responsive {
       width: 100%;
       overflow-x: auto;
-      margin: 18px 0 22px;
-      border: 1px solid #e2e8f0;
+      margin: 16px 0 22px;
       border-radius: 6px;
     }
-    .runtime-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 14.5px;
-      text-align: left;
-    }
-    .runtime-table th {
-      background-color: #1e293b;
-      color: #ffffff;
-      padding: 12px 14px;
-      font-weight: 600;
-    }
-    .runtime-table td {
-      padding: 12px 14px;
-      border-bottom: 1px solid #e2e8f0;
-      vertical-align: top;
-    }
-    .runtime-table tr:nth-child(even) {
-      background-color: #f8fafc;
-    }
-    .runtime-table tr:last-child td {
-      border-bottom: none;
-    }
-    /* Kotak Catatan Penting */
     .note-box {
-      background: #f0f9ff;
-      border-left: 4px solid #0d6efd;
+      background: var(--bg-box);
+      border: 1px solid var(--border-color);
+      border-left: 4px solid var(--accent);
       padding: 16px 18px;
       margin: 20px 0;
       border-radius: 0 6px 6px 0;
     }
     .note-box h4 {
-      color: #0369a1;
+      color: var(--text-heading);
+      margin-top: 0;
       margin-bottom: 8px;
       font-size: 16px;
     }
@@ -83,7 +33,7 @@
     .post-footer-nav {
       margin-top: 28px;
       padding-top: 16px;
-      border-top: 1px solid #e2e8f0;
+      border-top: 1px solid var(--border-color);
       display: flex;
       justify-content: space-between;
       flex-wrap: wrap;
@@ -99,9 +49,14 @@
     <div class="container">
       <div class="header-inner">
         <div>
-          <h1 class="blog-title"><a href="index.html">Logpas</a></h1>
-          <p class="blog-desc">Catatan Teknologi, Software Windows, Linux & Utilitas Sistem</p>
+          <h1 class="blog-title">
+            <a href="index.html">
+              <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhBnKaVTin0DUsuNCyG2ba-cVVnc6FjnCR8J_aCpuqznE_tSnyqECA2VZuV_UsgY_VoprRBlIDj2TohDI_yq23-9ld4JP6fO7gG4ZXRm2oaeCOaoXMPaXj-6bQ3F8c8BXjowMxqwqGhCz53_I-Jw0ERqS7DejfBzjlpR9luYPBT14Phdhblm4djIngZ/s512/logpasico+3.png" alt="Logpas Logo" class="blog-logo">
+            </a>
+          </h1>
+          <p class="blog-desc">Catatan Teknologi, Software Windows, Linux &amp; Utilitas Sistem</p>
         </div>
+        <button id="theme-toggle" class="theme-toggle-btn">🌙 Dark Mode</button>
       </div>
     </div>
     <nav class="blog-nav">
@@ -110,7 +65,7 @@
           <li><a href="index.html">Beranda</a></li>
           <li><a href="index.html" class="active">Windows</a></li>
           <li><a href="index.html">Linux</a></li>
-          <li><a href="index.html">Software & Tools</a></li>
+          <li><a href="index.html">Software &amp; Tools</a></li>
           <li><a href="about.html">Tentang</a></li>
         </ul>
       </div>
@@ -119,14 +74,14 @@
 
   <!-- Konten Artikel + Sidebar -->
   <div class="container main-wrapper">
-    
-    <!-- Kolom Artikel -->
     <main>
       <article class="post-card">
         <div class="post-meta">
           <span class="post-label">Windows</span>
-          <span class="post-label" style="margin-left:4px;">Core Install</span>
-          • <span>15 Desember 2026</span> • <span>Oleh Admin Logpas</span>
+          <span class="post-label">Core Install</span>
+          <span>• 15 Desember 2026</span>
+          <span>• Oleh Admin Logpas</span>
+          <span class="reading-time-badge">⏱️ 3 mnt baca</span>
         </div>
 
         <h1 class="post-title" style="font-size: 24px; margin-bottom: 16px;">
@@ -136,10 +91,11 @@
         <div class="post-body">
           <p>Jika komponen seperti <strong>DirectX</strong>, <strong>.NET Framework / .NET Runtime</strong>, <strong>Java Runtime (JRE)</strong>, dan <strong>Microsoft Visual C++ Redistributable</strong> belum terinstal di Windows, sistem operasi tetap bisa menyala dan digunakan untuk tugas dasar (seperti browsing atau membuka File Explorer), tetapi banyak aplikasi dan game pihak ketiga akan gagal dibuka, mengalami <em>crash</em>, atau menampilkan pesan error.</p>
 
-          <p>Komponen-komponen ini adalah <em>runtime library</em> (pustaka pendukung) yang berisi kode dasar agar developer tidak perlu menulis ulang fungsi yang sama dari nol. Berikut dampak spesifik jika masing-masing belum terinstal:</p>
+          <p>Komponen-komponen ini adalah <em>runtime library</em> (pustaka pendukung) yang berisi kode dasar agar developer tidak perlu menulis ulang fungsi yang sama dari nol.</p>
 
+          <h3>Dampak Spesifik Setiap Komponen Runtime</h3>
           <div class="table-responsive">
-            <table class="runtime-table">
+            <table>
               <thead>
                 <tr>
                   <th style="width: 24%;">Komponen</th>
@@ -172,54 +128,21 @@
             </table>
           </div>
 
+          <h3>Cara Instal Cepat via Terminal (Winget)</h3>
+          <p>Klik pada baris perintah di bawah ini untuk menyalinnya ke clipboard, lalu jalankan di Command Prompt atau PowerShell:</p>
+          <ul>
+            <li><code>winget install Microsoft.DirectX</code></li>
+            <li><code>winget install Microsoft.VCRedist.2015+.x64</code></li>
+            <li><code>winget install Microsoft.VCRedist.2015+.x86</code></li>
+            <li><code>winget install Microsoft.DotNet.DesktopRuntime.8</code></li>
+            <li><code>winget install Oracle.JavaRuntimeEnvironment</code></li>
+          </ul>
+
+          <h3>Catatan Penting</h3>
           <div class="note-box">
-            <h4>Catatan Penting:</h4>
+            <h4>Hal yang Perlu Diperhatikan:</h4>
             <ul>
               <li><strong>Tidak merusak Windows:</strong> Ketidakhadiran komponen ini tidak merusak sistem operasi atau perangkat keras PC Anda.</li>
               <li><strong>Versi spesifik:</strong> Khusus untuk Visual C++ dan .NET, Anda tidak cukup hanya menginstal versi terbaru. Aplikasi lama sering kali tetap membutuhkan versi spesifiknya (misalnya Visual C++ 2015–2022 sekaligus versi 2010 atau 2013) agar bisa berjalan lancar.</li>
               <li><strong>Instalasi otomatis:</strong> Sebagian besar installer game (seperti Steam atau Epic Games) dan software modern biasanya akan otomatis mengecek dan menginstal komponen ini saat pertama kali Anda menginstal aplikasi tersebut.</li>
             </ul>
-          </div>
-        </div>
-
-        <!-- Navigasi Bawah Artikel -->
-        <div class="post-footer-nav">
-          <a href="index.html">&larr; Kembali ke Beranda</a>
-          <span>Label: <a href="index.html">Windows</a>, <a href="index.html">Core Install</a></span>
-        </div>
-      </article>
-    </main>
-
-    <!-- Sidebar -->
-    <aside class="sidebar">
-      <div class="widget">
-        <h3 class="widget-title">Label / Kategori</h3>
-        <ul class="label-list">
-          <li><a href="index.html">Windows 11 <span>(12)</span></a></li>
-          <li><a href="index.html">Core Install <span>(5)</span></a></li>
-          <li><a href="index.html">Software & Utilitas <span>(9)</span></a></li>
-          <li><a href="index.html">Linux & KDE <span>(6)</span></a></li>
-        </ul>
-      </div>
-
-      <div class="widget">
-        <h3 class="widget-title">Entri Populer</h3>
-        <ul class="popular-posts">
-          <li><a href="installcore.html">Dampak Jika DirectX, .NET Runtime, JRE & Visual C++ Belum Terinstal</a></li>
-          <li><a href="tips-teknik-cara-directx-net-framework.html">Tips Teknik & Cara Kerja Runtime Windows</a></li>
-          <li><a href="index.html">App Install x64 v5.0 & Core Install x64</a></li>
-        </ul>
-      </div>
-    </aside>
-
-  </div>
-
-  <!-- Footer -->
-  <footer class="blog-footer">
-    <div class="container">
-      <p>&copy; 2026 <strong>Logpas</strong>. Ditenagai oleh GitHub Pages.</p>
-    </div>
-  </footer>
-
-</body>
-</html>
