@@ -38,18 +38,24 @@ a:hover {
 }
 
 .header-inner {
-  padding: 28px 0;
+  padding: 22px 0;
 }
 
 .blog-title {
-  font-size: 28px;
-  font-weight: 700;
-  letter-spacing: -0.5px;
+  line-height: 1;
+  margin-bottom: 6px;
 }
 
 .blog-title a {
-  color: #ffffff;
+  display: inline-block;
   text-decoration: none;
+}
+
+.blog-logo {
+  max-height: 64px;
+  width: auto;
+  display: block;
+  object-fit: contain;
 }
 
 .blog-desc {
@@ -278,5 +284,9 @@ a:hover {
 @media (max-width: 768px) {
   .main-wrapper {
     grid-template-columns: 1fr;
+  }
+
+  .blog-logo {
+    max-height: 52px;
   }
 }
