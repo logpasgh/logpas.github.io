@@ -2,11 +2,14 @@
 // KONFIGURASI BLOGGER & DATABASE LOKAL
 // ==========================================
 const BLOGGER_URL = "https://logpas.blogspot.com";
+const POSTS_PER_PAGE = 5; // Jumlah artikel per halaman (Paginasi Otomatis)
 
 // Kosongkan agar semua artikel diambil otomatis dari Blogger
 const LOCAL_POSTS = [];
 
 let ALL_POSTS = [...LOCAL_POSTS];
+let CURRENT_FILTERED_POSTS = [];
+let CURRENT_PAGE = 1;
 
 // ==========================================
 // 1. DARK MODE / LIGHT MODE TOGGLE
@@ -177,24 +180,34 @@ function loadBloggerFeed(callback) {
   };
 
   const script = document.createElement("script");
-  script.src = `${BLOGGER_URL}/feeds/posts/default?alt=json-in-script&max-results=25&callback=handleBloggerFeed`;
+  script.src = `${BLOGGER_URL}/feeds/posts/default?alt=json-in-script&max-results=50&callback=handleBloggerFeed`;
   script.onerror = () => { if (callback) callback(); };
   document.body.appendChild(script);
 }
 
 // ==========================================
-// 7. AUTO-RENDER, LIVE SEARCH & FILTER TAG
+// 7. AUTO-RENDER, PAGINASI OTOMATIS, LIVE SEARCH & FILTER TAG
 // ==========================================
-function renderHomePosts(posts) {
+function renderHomePosts(posts, page = 1) {
   const container = document.getElementById("post-container");
   if (!container) return;
+
+  CURRENT_FILTERED_POSTS = posts;
+  CURRENT_PAGE = page;
 
   if (posts.length === 0) {
     container.innerHTML = `<div class="post-card"><p>Tidak ada artikel yang cocok dengan kata kunci atau label tersebut.</p></div>`;
     return;
   }
 
-  container.innerHTML = posts.map(post => {
+  const totalPages = Math.ceil(posts.length / POSTS_PER_PAGE);
+  if (CURRENT_PAGE > totalPages) CURRENT_PAGE = totalPages;
+  if (CURRENT_PAGE < 1) CURRENT_PAGE = 1;
+
+  const startIdx = (CURRENT_PAGE - 1) * POSTS_PER_PAGE;
+  const paginatedPosts = posts.slice(startIdx, startIdx + POSTS_PER_PAGE);
+
+  const postsHtml = paginatedPosts.map(post => {
     const readTime = calculateReadingTime(post.content || post.snippet);
     const tagsHtml = post.tags.map(t =>
       `<span class="post-label" onclick="filterByTag('${t.replace(/'/g, "\\'")}')">${t}</span>`
@@ -218,6 +231,63 @@ function renderHomePosts(posts) {
       </article>
     `;
   }).join("");
+
+  // Render Navigasi Paginasi Otomatis jika lebih dari 1 halaman
+  let paginationHtml = "";
+  if (totalPages > 1) {
+    let pageNumbers = "";
+    for (let i = 1; i <= totalPages; i++) {
+      const activeStyle = i === CURRENT_PAGE
+        ? "background: var(--accent); color: #fff; border-color: var(--accent);"
+        : "background: var(--bg-card); color: var(--text-main); border-color: var(--border-color);";
+      pageNumbers += `
+        <button onclick="changePage(${i})" style="
+          padding: 6px 12px;
+          border: 1px solid;
+          border-radius: 5px;
+          cursor: pointer;
+          font-weight: 600;
+          font-size: 13.5px;
+          ${activeStyle}
+        ">${i}</button>
+      `;
+    }
+
+    paginationHtml = `
+      <div class="blog-pager" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; background:var(--bg-card); border:1px solid var(--border-color); border-radius:6px; padding:12px 16px;">
+        <button onclick="changePage(${CURRENT_PAGE - 1})" ${CURRENT_PAGE === 1 ? "disabled" : ""} style="
+          padding: 6px 12px;
+          background: var(--bg-code);
+          color: ${CURRENT_PAGE === 1 ? "var(--text-muted)" : "var(--text-heading)"};
+          border: 1px solid var(--border-color);
+          border-radius: 5px;
+          cursor: ${CURRENT_PAGE === 1 ? "not-allowed" : "pointer"};
+          font-size: 13.5px;
+          font-weight: 500;
+        ">&laquo; Sebelumnya</button>
+
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">${pageNumbers}</div>
+
+        <button onclick="changePage(${CURRENT_PAGE + 1})" ${CURRENT_PAGE === totalPages ? "disabled" : ""} style="
+          padding: 6px 12px;
+          background: var(--bg-code);
+          color: ${CURRENT_PAGE === totalPages ? "var(--text-muted)" : "var(--text-heading)"};
+          border: 1px solid var(--border-color);
+          border-radius: 5px;
+          cursor: ${CURRENT_PAGE === totalPages ? "not-allowed" : "pointer"};
+          font-size: 13.5px;
+          font-weight: 500;
+        ">Berikutnya &raquo;</button>
+      </div>
+    `;
+  }
+
+  container.innerHTML = postsHtml + paginationHtml;
+}
+
+function changePage(page) {
+  renderHomePosts(CURRENT_FILTERED_POSTS, page);
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 function renderSidebarWidgets() {
@@ -254,7 +324,7 @@ function filterByTag(tag) {
   const filtered = ALL_POSTS.filter(p =>
     p.tags.some(t => t.toLowerCase() === tag.toLowerCase())
   );
-  renderHomePosts(filtered);
+  renderHomePosts(filtered, 1);
   if (banner && labelText) {
     labelText.innerHTML = `Menampilkan label: <strong>${tag}</strong> (${filtered.length} artikel)`;
     banner.style.display = "flex";
@@ -266,7 +336,7 @@ function resetFilter() {
   const banner = document.getElementById("filter-banner");
   if (searchInput) searchInput.value = "";
   if (banner) banner.style.display = "none";
-  renderHomePosts(ALL_POSTS);
+  renderHomePosts(ALL_POSTS, 1);
 }
 
 function initLiveSearch() {
@@ -290,7 +360,7 @@ function initLiveSearch() {
       p.tags.some(t => t.toLowerCase().includes(q))
     );
 
-    renderHomePosts(filtered);
+    renderHomePosts(filtered, 1);
     if (banner && labelText) {
       labelText.innerHTML = `Hasil pencarian: <strong>"${q}"</strong> (${filtered.length} ditemukan)`;
       banner.style.display = "flex";
@@ -299,7 +369,73 @@ function initLiveSearch() {
 }
 
 // ==========================================
-// 8. RENDER HALAMAN BACA ARTIKEL (post.html)
+// 8. TOMBOL BERBAGI CEPAT (SHARE BUTTONS)
+// ==========================================
+function buildShareButtonsHtml(title, url) {
+  const encodedUrl = encodeURIComponent(url);
+  const encodedTitle = encodeURIComponent(title);
+
+  return `
+    <div style="margin-top: 24px; padding: 14px 16px; background: var(--bg-code); border: 1px solid var(--border-color); border-radius: 6px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;">
+      <span style="font-size: 13.5px; font-weight: 700; color: var(--text-heading);">📤 Bagikan Artikel:</span>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+        <a href="https://api.whatsapp.com/send?text=${encodedTitle}%20-%20${encodedUrl}" target="_blank" rel="noopener" style="background: #25D366; color: #fff; padding: 6px 12px; border-radius: 5px; font-size: 13px; font-weight: 600; text-decoration: none;">WhatsApp</a>
+        <a href="https://t.me/share/url?url=${encodedUrl}&text=${encodedTitle}" target="_blank" rel="noopener" style="background: #0088cc; color: #fff; padding: 6px 12px; border-radius: 5px; font-size: 13px; font-weight: 600; text-decoration: none;">Telegram</a>
+        <a href="https://twitter.com/intent/tweet?text=${encodedTitle}&url=${encodedUrl}" target="_blank" rel="noopener" style="background: #0f172a; color: #fff; padding: 6px 12px; border-radius: 5px; font-size: 13px; font-weight: 600; text-decoration: none;">X / Twitter</a>
+        <button onclick="copyPostLink(this, '${url.replace(/'/g, "\\'")}')" style="background: var(--accent); color: #fff; border: none; padding: 6px 12px; border-radius: 5px; font-size: 13px; font-weight: 600; cursor: pointer;">🔗 Salin Link</button>
+      </div>
+    </div>
+  `;
+}
+
+function copyPostLink(btn, url) {
+  navigator.clipboard.writeText(url);
+  const orig = btn.innerHTML;
+  btn.innerHTML = "✅ Link Tersalin";
+  setTimeout(() => (btn.innerHTML = orig), 2000);
+}
+
+// ==========================================
+// 9. ARTIKEL TERKAIT (RELATED POSTS)
+// ==========================================
+function buildRelatedPostsHtml(currentPost) {
+  const others = ALL_POSTS.filter(p => p.id !== currentPost.id);
+  if (others.length === 0) return "";
+
+  // Prioritaskan artikel dengan tag yang sama
+  let related = others.filter(p =>
+    p.tags.some(t => currentPost.tags.some(ct => ct.toLowerCase() === t.toLowerCase()))
+  );
+
+  // Lengkapi dengan artikel terbaru lain jika kurang dari 3
+  if (related.length < 3) {
+    const existingIds = new Set(related.map(r => r.id));
+    others.forEach(o => {
+      if (related.length < 3 && !existingIds.has(o.id)) {
+        related.push(o);
+      }
+    });
+  } else {
+    related = related.slice(0, 3);
+  }
+
+  return `
+    <div class="post-card" style="margin-top: 20px;">
+      <h3 class="widget-title" style="margin-bottom: 12px;">📚 Artikel Terkait</h3>
+      <ul style="list-style: none; padding: 0; margin: 0;">
+        ${related.map(r => `
+          <li style="padding: 9px 0; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; gap: 10px;">
+            <a href="${r.url}" style="font-weight: 600; font-size: 14.5px; color: var(--text-heading);">${r.title}</a>
+            <span style="font-size: 12px; color: var(--text-muted); white-space: nowrap;">${r.date}</span>
+          </li>
+        `).join("")}
+      </ul>
+    </div>
+  `;
+}
+
+// ==========================================
+// 10. RENDER HALAMAN BACA ARTIKEL (post.html)
 // ==========================================
 function renderSinglePostPage() {
   const articleContainer = document.getElementById("dynamic-article");
@@ -316,6 +452,8 @@ function renderSinglePostPage() {
 
   document.title = `${post.title} — Logpas`;
   const readTime = calculateReadingTime(post.content || post.snippet);
+  const shareHtml = buildShareButtonsHtml(post.title, window.location.href);
+  const relatedHtml = buildRelatedPostsHtml(post);
 
   articleContainer.innerHTML = `
     <article class="post-card">
@@ -329,11 +467,13 @@ function renderSinglePostPage() {
       <div class="post-body" id="post-content-body">
         ${post.content || `<p>${post.snippet}</p>`}
       </div>
-      <div style="margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--border-color); display: flex; justify-content: space-between;">
+      ${shareHtml}
+      <div style="margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--border-color); display: flex; justify-content: space-between;">
         <a href="index.html">&larr; Kembali ke Beranda</a>
         <span>Sumber: <strong>Logpas</strong></span>
       </div>
     </article>
+    ${relatedHtml}
   `;
 
   const bodyEl = document.getElementById("post-content-body");
@@ -342,7 +482,73 @@ function renderSinglePostPage() {
 }
 
 // ==========================================
-// 9. FITUR ANTI-ADBLOCKER (BAIT + NETWORK CHECK)
+// 11. READING PROGRESS BAR & TOMBOL BACK TO TOP
+// ==========================================
+function initReadingProgressAndBackToTop() {
+  // Buat Reading Progress Bar di paling atas layar
+  const progressBar = document.createElement("div");
+  progressBar.id = "logpas-reading-progress";
+  progressBar.style.cssText = `
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0%;
+    height: 3.5px;
+    background: linear-gradient(90deg, #0d6efd, #38bdf8);
+    z-index: 99998;
+    transition: width 0.1s ease-out;
+  `;
+  document.body.appendChild(progressBar);
+
+  // Buat Tombol Back to Top di pojok kanan bawah
+  const backBtn = document.createElement("button");
+  backBtn.id = "logpas-back-to-top";
+  backBtn.title = "Kembali ke Atas";
+  backBtn.innerHTML = "&#8679;";
+  backBtn.style.cssText = `
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--accent, #0d6efd);
+    color: #ffffff;
+    border: none;
+    font-size: 22px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    z-index: 99997;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(12px);
+    transition: opacity 0.25s, transform 0.25s, visibility 0.25s;
+  `;
+  backBtn.onclick = () => window.scrollTo({ top: 0, behavior: "smooth" });
+  document.body.appendChild(backBtn);
+
+  // Event Scroll untuk update progress bar & visibilitas tombol Back to Top
+  window.addEventListener("scroll", () => {
+    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+    const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    const scrollPercent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+    progressBar.style.width = `${Math.min(100, Math.max(0, scrollPercent))}%`;
+
+    if (scrollTop > 300) {
+      backBtn.style.opacity = "1";
+      backBtn.style.visibility = "visible";
+      backBtn.style.transform = "translateY(0)";
+    } else {
+      backBtn.style.opacity = "0";
+      backBtn.style.visibility = "hidden";
+      backBtn.style.transform = "translateY(12px)";
+    }
+  });
+}
+
+// ==========================================
+// 12. FITUR ANTI-ADBLOCKER (BAIT + NETWORK CHECK)
 // ==========================================
 function initAntiAdBlock() {
   const bait = document.createElement("div");
@@ -480,20 +686,22 @@ function showAdBlockModal() {
 // ==========================================
 document.addEventListener("DOMContentLoaded", () => {
   initTheme();
+  initReadingProgressAndBackToTop();
   initAntiAdBlock();
   initVisitorCounter();
   initLiveSearch();
 
-  // Jika halaman statis memiliki .post-body, aktifkan TOC dan Copy Code
+  // Jika halaman statis (seperti about.html) memiliki .post-body, aktifkan TOC, Copy Code & Share Buttons
   const staticBody = document.querySelector(".post-body");
   if (staticBody && !document.getElementById("dynamic-article")) {
     generateAutoTOC(staticBody);
     initCopyButtons(staticBody);
+    staticBody.insertAdjacentHTML("afterend", buildShareButtonsHtml(document.title, window.location.href));
   }
 
   // Tarik feed Blogger otomatis lalu render beranda & halaman artikel
   loadBloggerFeed(() => {
-    renderHomePosts(ALL_POSTS);
+    renderHomePosts(ALL_POSTS, 1);
     renderSidebarWidgets();
     renderSinglePostPage();
   });
