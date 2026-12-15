@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Logpas — Tech, Software & Tutorials</title>
+  <link rel="icon" type="image/png" href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhBnKaVTin0DUsuNCyG2ba-cVVnc6FjnCR8J_aCpuqznE_tSnyqECA2VZuV_UsgY_VoprRBlIDj2TohDI_yq23-9ld4JP6fO7gG4ZXRm2oaeCOaoXMPaXj-6bQ3F8c8BXjowMxqwqGhCz53_I-Jw0ERqS7DejfBzjlpR9luYPBT14Phdhblm4djIngZ/s512/logpasico+3.png">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -12,7 +13,7 @@
   <header class="blog-header">
     <div class="container">
       <div class="header-inner">
-        <div class="brand-wrap">
+        <div>
           <h1 class="blog-title">
             <a href="index.html">
               <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhBnKaVTin0DUsuNCyG2ba-cVVnc6FjnCR8J_aCpuqznE_tSnyqECA2VZuV_UsgY_VoprRBlIDj2TohDI_yq23-9ld4JP6fO7gG4ZXRm2oaeCOaoXMPaXj-6bQ3F8c8BXjowMxqwqGhCz53_I-Jw0ERqS7DejfBzjlpR9luYPBT14Phdhblm4djIngZ/s512/logpasico+3.png" alt="Logpas Logo" class="blog-logo">
@@ -20,15 +21,16 @@
           </h1>
           <p class="blog-desc">Catatan Teknologi, Software Windows, Linux & Utilitas Sistem</p>
         </div>
+        <button id="theme-toggle" class="theme-toggle-btn">🌙 Dark Mode</button>
       </div>
     </div>
     <nav class="blog-nav">
       <div class="container">
         <ul>
-          <li><a href="#" class="active">Beranda</a></li>
-          <li><a href="#windows">Windows</a></li>
-          <li><a href="#linux">Linux</a></li>
-          <li><a href="#software">Software & Tools</a></li>
+          <li><a href="index.html" onclick="resetFilter(); return false;" class="active">Beranda</a></li>
+          <li><a href="#" onclick="filterByTag('Windows'); return false;">Windows</a></li>
+          <li><a href="#" onclick="filterByTag('Linux'); return false;">Linux</a></li>
+          <li><a href="#" onclick="filterByTag('Software & Tools'); return false;">Software & Tools</a></li>
           <li><a href="about.html">Tentang</a></li>
         </ul>
       </div>
@@ -37,105 +39,47 @@
 
   <!-- Konten Utama + Sidebar -->
   <div class="container main-wrapper">
-    
-    <!-- Kolom Artikel (Kiri) -->
-    <main class="post-list">
-
-      <!-- Postingan 1 -->
-      <article class="post-card">
-        <div class="post-meta">
-          <span class="post-label">Windows</span> • <span>15 Desember 2026</span> • <span>Oleh Admin Logpas</span>
-        </div>
-        <h2 class="post-title">
-          <a href="installcore.html">Mengenal Fungsi DirectX, .NET Runtime, dan Visual C++ Redistributable</a>
-        </h2>
-        <div class="post-snippet">
-          <p>Pada instalasi Windows versi lite atau custom, komponen runtime seperti DirectX dan Visual C++ sering kali dipangkas. Akibatnya, beberapa aplikasi maupun game memunculkan pesan error DLL saat dijalankan...</p>
-        </div>
-        <a href="installcore.html" class="read-more">Baca selengkapnya &rarr;</a>
-      </article>
-
-      <!-- Postingan 2 -->
-      <article class="post-card">
-        <div class="post-meta">
-          <span class="post-label">Software & Tools</span> • <span>14 Desember 2026</span> • <span>Oleh Admin Logpas</span>
-        </div>
-        <h2 class="post-title">
-          <a href="installapp.html">App Install x64 v5.0 & Core Install x64: Paket Utilitas Esensial</a>
-        </h2>
-        <div class="post-snippet">
-          <p>Kumpulan aplikasi dasar seperti Archive Viewer, PDF Viewer, Audio/Video Player, hingga utilitas pengatur kecerahan layar yang ringkas untuk mempercepat setup PC setelah instal ulang sistem operasi...</p>
-        </div>
-        <a href="installapp.html" class="read-more">Baca selengkapnya &rarr;</a>
-      </article>
-
-      <!-- Postingan 3 -->
-      <article class="post-card">
-        <div class="post-meta">
-          <span class="post-label">Linux</span> • <span>10 Desember 2026</span> • <span>Oleh Admin Logpas</span>
-        </div>
-        <h2 class="post-title">
-          <a href="#">Konfigurasi GPU NVIDIA Legacy (Kepler) di Distro KDE Plasma</a>
-        </h2>
-        <div class="post-snippet">
-          <p>Panduan mengaktifkan akselerasi perangkat keras untuk kartu grafis NVIDIA arsitektur lama seperti GTX 645 maupun GT 730 agar berjalan optimal pada lingkungan desktop KDE dan aplikasi video editor...</p>
-        </div>
-        <a href="#" class="read-more">Baca selengkapnya &rarr;</a>
-      </article>
-
-      <!-- Navigasi Halaman (Blogger Style) -->
-      <div class="blog-pager">
-        <a href="#" class="pager-btn disabled">&laquo; Postingan Lebih Baru</a>
-        <a href="#" class="pager-btn">Beranda</a>
-        <a href="#" class="pager-btn">Postingan Lama &raquo;</a>
+    <main>
+      <div id="filter-banner" class="filter-banner">
+        <span id="filter-label"></span>
+        <a href="#" onclick="resetFilter(); return false;" style="font-weight:700;">Tampilkan Semua &times;</a>
       </div>
-
+      <div id="post-container">
+        <div class="post-card"><p>Memuat artikel dari Logpas...</p></div>
+      </div>
     </main>
 
-    <!-- Kolom Sidebar (Kanan) -->
     <aside class="sidebar">
-
-      <!-- Widget Pencarian -->
+      <!-- Live Search -->
       <div class="widget">
-        <h3 class="widget-title">Cari di Blog Ini</h3>
-        <form class="search-box" onsubmit="alert('Fitur pencarian statis (bisa dihubungkan ke JS)'); return false;">
-          <input type="text" placeholder="Ketik kata kunci...">
-          <button type="submit">Cari</button>
-        </form>
+        <h3 class="widget-title">Cari Artikel (Live)</h3>
+        <div class="search-box">
+          <input type="text" id="search-input" placeholder="Ketik judul, DirectX, Linux...">
+        </div>
       </div>
 
-      <!-- Widget Label / Kategori -->
+      <!-- Filter Tag Otomatis -->
       <div class="widget">
         <h3 class="widget-title">Label / Kategori</h3>
-        <ul class="label-list">
-          <li><a href="#">Windows 11 <span>(12)</span></a></li>
-          <li><a href="#">Software & Utilitas <span>(9)</span></a></li>
-          <li><a href="#">Linux & KDE <span>(6)</span></a></li>
-          <li><a href="#">Hardware & GPU <span>(5)</span></a></li>
-          <li><a href="#">Tutorial <span>(8)</span></a></li>
-        </ul>
+        <ul class="label-list" id="tag-list"></ul>
       </div>
 
-      <!-- Widget Entri Populer -->
+      <!-- Entri Terbaru -->
       <div class="widget">
-        <h3 class="widget-title">Entri Populer</h3>
-        <ul class="popular-posts">
-          <li><a href="#">Perbandingan Fitur Windows 11 23H2, 24H2, 25H2, dan 26H2</a></li>
-          <li><a href="#">Cara Mengatasi Tampilan HDMI Tidak Muncul di BIOS (PEG vs PCI)</a></li>
-          <li><a href="#">Daftar Aplikasi Wajib Setelah Instal Ulang Windows</a></li>
-        </ul>
+        <h3 class="widget-title">Entri Terbaru</h3>
+        <ul class="popular-posts" id="recent-list"></ul>
       </div>
-
     </aside>
-
   </div>
 
-  <!-- Footer -->
+  <!-- Footer & Penghitung Pengunjung -->
   <footer class="blog-footer">
     <div class="container">
-      <p>&copy; 2026 <strong>Logpas</strong>. Ditenagai oleh GitHub Pages.</p>
+      <p>&copy; 2026 <strong>Logpas</strong>. Ditenagai oleh GitHub Pages & Blogger Sync.</p>
+      <div class="visitor-badge" id="visitor-count">👁️ Memuat kunjungan...</div>
     </div>
   </footer>
 
+  <script src="app.js"></script>
 </body>
 </html>
