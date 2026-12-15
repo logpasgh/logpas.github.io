@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dampak Jika DirectX, .NET Runtime, JRE, dan Visual C++ Belum Terinstal di Windows — Logpas</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .post-body {
+      color: #334155;
+      font-size: 15.5px;
+      line-height: 1.75;
+    }
+    .post-body h3 {
+      color: #1e293b;
+      margin: 24px 0 12px;
+      font-size: 18px;
+    }
+    .post-body p {
+      margin-bottom: 14px;
+    }
+    .post-body ul {
+      margin: 0 0 16px 22px;
+    }
+    .post-body li {
+      margin-bottom: 8px;
+    }
+    .post-body code {
+      background-color: #f1f5f9;
+      color: #0f172a;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: Consolas, Monaco, monospace;
+      font-size: 13.5px;
+    }
+    /* Styling Tabel Responsif */
+    .table-responsive {
+      width: 100%;
+      overflow-x: auto;
+      margin: 18px 0 22px;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+    }
+    .runtime-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14.5px;
+      text-align: left;
+    }
+    .runtime-table th {
+      background-color: #1e293b;
+      color: #ffffff;
+      padding: 12px 14px;
+      font-weight: 600;
+    }
+    .runtime-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid #e2e8f0;
+      vertical-align: top;
+    }
+    .runtime-table tr:nth-child(even) {
+      background-color: #f8fafc;
+    }
+    .runtime-table tr:last-child td {
+      border-bottom: none;
+    }
+    /* Kotak Catatan Penting */
+    .note-box {
+      background: #f0f9ff;
+      border-left: 4px solid #0d6efd;
+      padding: 16px 18px;
+      margin: 20px 0;
+      border-radius: 0 6px 6px 0;
+    }
+    .note-box h4 {
+      color: #0369a1;
+      margin-bottom: 8px;
+      font-size: 16px;
+    }
+    .note-box ul {
+      margin-bottom: 0;
+    }
+    .post-footer-nav {
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header & Navigasi -->
+  <header class="blog-header">
+    <div class="container">
+      <div class="header-inner">
+        <div>
+          <h1 class="blog-title"><a href="index.html">Logpas</a></h1>
+          <p class="blog-desc">Catatan Teknologi, Software Windows, Linux & Utilitas Sistem</p>
+        </div>
+      </div>
+    </div>
+    <nav class="blog-nav">
+      <div class="container">
+        <ul>
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="index.html" class="active">Windows</a></li>
+          <li><a href="index.html">Linux</a></li>
+          <li><a href="index.html">Software & Tools</a></li>
+          <li><a href="about.html">Tentang</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Konten Artikel + Sidebar -->
+  <div class="container main-wrapper">
+    
+    <!-- Kolom Artikel -->
+    <main>
+      <article class="post-card">
+        <div class="post-meta">
+          <span class="post-label">Windows</span>
+          <span class="post-label" style="margin-left:4px;">Core Install</span>
+          • <span>15 Desember 2026</span> • <span>Oleh Admin Logpas</span>
+        </div>
+
+        <h1 class="post-title" style="font-size: 24px; margin-bottom: 16px;">
+          Dampak Jika DirectX, .NET Runtime, Java (JRE), dan Visual C++ Belum Terinstal di Windows
+        </h1>
+
+        <div class="post-body">
+          <p>Jika komponen seperti <strong>DirectX</strong>, <strong>.NET Framework / .NET Runtime</strong>, <strong>Java Runtime (JRE)</strong>, dan <strong>Microsoft Visual C++ Redistributable</strong> belum terinstal di Windows, sistem operasi tetap bisa menyala dan digunakan untuk tugas dasar (seperti browsing atau membuka File Explorer), tetapi banyak aplikasi dan game pihak ketiga akan gagal dibuka, mengalami <em>crash</em>, atau menampilkan pesan error.</p>
+
+          <p>Komponen-komponen ini adalah <em>runtime library</em> (pustaka pendukung) yang berisi kode dasar agar developer tidak perlu menulis ulang fungsi yang sama dari nol. Berikut dampak spesifik jika masing-masing belum terinstal:</p>
+
+          <div class="table-responsive">
+            <table class="runtime-table">
+              <thead>
+                <tr>
+                  <th style="width: 24%;">Komponen</th>
+                  <th style="width: 34%;">Fungsi Utama</th>
+                  <th style="width: 42%;">Dampak Jika Belum Terinstal</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>DirectX</strong></td>
+                  <td>Menghubungkan game/aplikasi multimedia dengan kartu grafis (GPU) dan audio.</td>
+                  <td>Game gagal diluncurkan, grafis patah-patah/rusak, atau muncul error seperti <code>d3dx9_43.dll is missing</code> dan <code>XInput1_3.dll was not found</code>.</td>
+                </tr>
+                <tr>
+                  <td><strong>Visual C++ Redistributable</strong></td>
+                  <td>Menyediakan pustaka dasar untuk aplikasi yang dibuat dengan bahasa C/C++ (sangat umum dipakai oleh game, software editing, dan browser).</td>
+                  <td>Muncul pop-up error seperti <code>VCRUNTIME140.dll was not found</code>, <code>MSVCP140.dll is missing</code>, atau <code>The application was unable to start correctly (0xc000007b)</code>.</td>
+                </tr>
+                <tr>
+                  <td><strong>.NET Framework / .NET Runtime</strong></td>
+                  <td>Menjalankan aplikasi yang dikembangkan di atas ekosistem Microsoft .NET (sering dipakai oleh software utilitas, driver GPU, dan aplikasi perkantoran).</td>
+                  <td>Aplikasi menolak berjalan dan Windows biasanya langsung memunculkan jendela pop-up: <em>"To run this application, you must first install one of the following versions of .NET"</em>.</td>
+                </tr>
+                <tr>
+                  <td><strong>Java Runtime Environment (JRE)</strong></td>
+                  <td>Menjalankan program berbasis bahasa Java (contoh: Minecraft Java Edition, aplikasi perbankan/pajak lawas, atau software akademik).</td>
+                  <td>File berformat <code>.jar</code> tidak bisa dieksekusi, atau aplikasi langsung tertutup tanpa respons / meminta instalasi Java.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="note-box">
+            <h4>Catatan Penting:</h4>
+            <ul>
+              <li><strong>Tidak merusak Windows:</strong> Ketidakhadiran komponen ini tidak merusak sistem operasi atau perangkat keras PC Anda.</li>
+              <li><strong>Versi spesifik:</strong> Khusus untuk Visual C++ dan .NET, Anda tidak cukup hanya menginstal versi terbaru. Aplikasi lama sering kali tetap membutuhkan versi spesifiknya (misalnya Visual C++ 2015–2022 sekaligus versi 2010 atau 2013) agar bisa berjalan lancar.</li>
+              <li><strong>Instalasi otomatis:</strong> Sebagian besar installer game (seperti Steam atau Epic Games) dan software modern biasanya akan otomatis mengecek dan menginstal komponen ini saat pertama kali Anda menginstal aplikasi tersebut.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Navigasi Bawah Artikel -->
+        <div class="post-footer-nav">
+          <a href="index.html">&larr; Kembali ke Beranda</a>
+          <span>Label: <a href="index.html">Windows</a>, <a href="index.html">Core Install</a></span>
+        </div>
+      </article>
+    </main>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="widget">
+        <h3 class="widget-title">Label / Kategori</h3>
+        <ul class="label-list">
+          <li><a href="index.html">Windows 11 <span>(12)</span></a></li>
+          <li><a href="index.html">Core Install <span>(5)</span></a></li>
+          <li><a href="index.html">Software & Utilitas <span>(9)</span></a></li>
+          <li><a href="index.html">Linux & KDE <span>(6)</span></a></li>
+        </ul>
+      </div>
+
+      <div class="widget">
+        <h3 class="widget-title">Entri Populer</h3>
+        <ul class="popular-posts">
+          <li><a href="installcore.html">Dampak Jika DirectX, .NET Runtime, JRE & Visual C++ Belum Terinstal</a></li>
+          <li><a href="tips-teknik-cara-directx-net-framework.html">Tips Teknik & Cara Kerja Runtime Windows</a></li>
+          <li><a href="index.html">App Install x64 v5.0 & Core Install x64</a></li>
+        </ul>
+      </div>
+    </aside>
+
+  </div>
+
+  <!-- Footer -->
+  <footer class="blog-footer">
+    <div class="container">
+      <p>&copy; 2026 <strong>Logpas</strong>. Ditenagai oleh GitHub Pages.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
