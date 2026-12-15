@@ -3,40 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>tentang — Logpas</title>
+  <title>About Us — Logpas</title>
+  <link rel="icon" type="image/png" href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhBnKaVTin0DUsuNCyG2ba-cVVnc6FjnCR8J_aCpuqznE_tSnyqECA2VZuV_UsgY_VoprRBlIDj2TohDI_yq23-9ld4JP6fO7gG4ZXRm2oaeCOaoXMPaXj-6bQ3F8c8BXjowMxqwqGhCz53_I-Jw0ERqS7DejfBzjlpR9luYPBT14Phdhblm4djIngZ/s512/logpasico+3.png">
   <link rel="stylesheet" href="style.css">
   <style>
-    .about-body {
-      color: #334155;
-      font-size: 15.5px;
-      line-height: 1.75;
-    }
-    .about-body h2 {
-      color: #1e293b;
-      font-size: 24px;
-      margin-bottom: 14px;
-      border-bottom: 2px solid #e2e8f0;
-      padding-bottom: 10px;
-    }
-    .about-body h3 {
-      color: #1e293b;
-      font-size: 18px;
-      margin: 22px 0 10px;
-    }
-    .about-body p {
-      margin-bottom: 14px;
-    }
-    .about-body ul {
-      margin: 0 0 16px 22px;
-    }
-    .about-body li {
-      margin-bottom: 6px;
-    }
     .contact-card {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-left: 4px solid #0d6efd;
-      border-radius: 6px;
+      background: var(--bg-box);
+      border: 1px solid var(--border-color);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 6px 6px 0;
       padding: 16px 18px;
       margin-top: 20px;
     }
@@ -45,26 +20,27 @@
 <body>
 
   <!-- Header & Navigasi -->
-<header class="blog-header">
+  <header class="blog-header">
     <div class="container">
       <div class="header-inner">
-        <div class="brand-wrap">
+        <div>
           <h1 class="blog-title">
             <a href="index.html">
               <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhBnKaVTin0DUsuNCyG2ba-cVVnc6FjnCR8J_aCpuqznE_tSnyqECA2VZuV_UsgY_VoprRBlIDj2TohDI_yq23-9ld4JP6fO7gG4ZXRm2oaeCOaoXMPaXj-6bQ3F8c8BXjowMxqwqGhCz53_I-Jw0ERqS7DejfBzjlpR9luYPBT14Phdhblm4djIngZ/s512/logpasico+3.png" alt="Logpas Logo" class="blog-logo">
             </a>
           </h1>
-          <p class="blog-desc">Catatan Teknologi, Software Windows, Linux & Utilitas Sistem</p>
+          <p class="blog-desc">Catatan Teknologi, Software Windows, Linux &amp; Utilitas Sistem</p>
         </div>
+        <button id="theme-toggle" class="theme-toggle-btn">🌙 Dark Mode</button>
       </div>
     </div>
     <nav class="blog-nav">
       <div class="container">
         <ul>
           <li><a href="index.html">Beranda</a></li>
-          <li><a href="index.html#windows">Windows</a></li>
-          <li><a href="index.html#linux">Linux</a></li>
-          <li><a href="index.html#software">Software & Tools</a></li>
+          <li><a href="index.html">Windows</a></li>
+          <li><a href="index.html">Linux</a></li>
+          <li><a href="index.html">Software &amp; Tools</a></li>
           <li><a href="about.html" class="active">Tentang</a></li>
         </ul>
       </div>
@@ -73,13 +49,13 @@
 
   <!-- Konten About Us + Sidebar -->
   <div class="container main-wrapper">
-    
-    <!-- Kolom Utama -->
     <main>
       <article class="post-card">
-        <div class="about-body">
-          <h2>Tentang Logpas (About Us)</h2>
-          
+        <h1 class="post-title" style="font-size: 24px; margin-bottom: 16px; border-bottom: 2px solid var(--border-color); padding-bottom: 10px;">
+          Tentang Logpas (About Us)
+        </h1>
+
+        <div class="post-body">
           <p>Selamat datang di <strong>Logpas</strong> — media catatan digital dan dokumentasi teknis seputar sistem operasi, perangkat lunak utilitas, serta konfigurasi perangkat keras PC.</p>
 
           <p>Berawal dari blog <em>logpas.blogspot.com</em> dan kini hadir di GitHub Pages, situs ini dibuat untuk membagikan panduan praktis, ringkasan paket instalasi aplikasi esensial, serta solusi pemecahan masalah (<em>troubleshooting</em>) agar komputer dapat berjalan ringan, stabil, dan efisien.</p>
@@ -87,14 +63,48 @@
           <h3>Fokus Pembahasan</h3>
           <ul>
             <li><strong>Sistem Operasi Windows:</strong> Panduan optimasi Windows 10/11, komponen runtime (DirectX, .NET, Visual C++), serta komparasi pembaruan sistem.</li>
-            <li><strong>Paket Utilitas & Software:</strong> Dokumentasi paket aplikasi esensial siap pakai seperti <em>App Install x64</em> dan <em>Core Install x64</em>.</li>
-            <li><strong>Linux & Desktop Environment:</strong> Eksplorasi distro ringan berbasis KDE Plasma serta konfigurasi driver perangkat keras lawas (legacy GPU).</li>
-            <li><strong>Hardware & Troubleshooting:</strong> Pengujian komponen PC, pengaturan BIOS, dan solusi masalah kompatibilitas perangkat.</li>
+            <li><strong>Paket Utilitas &amp; Software:</strong> Dokumentasi paket aplikasi esensial siap pakai seperti <em>App Install x64</em> dan <em>Core Install x64</em>.</li>
+            <li><strong>Linux &amp; Desktop Environment:</strong> Eksplorasi distro ringan berbasis KDE Plasma serta konfigurasi driver perangkat keras lawas (legacy GPU).</li>
+            <li><strong>Hardware &amp; Troubleshooting:</strong> Pengujian komponen PC, pengaturan BIOS, dan solusi masalah kompatibilitas perangkat.</li>
           </ul>
 
           <h3>Disclaimer</h3>
           <p>Seluruh artikel, skrip, dan dokumentasi perangkat lunak di situs ini ditulis untuk tujuan edukasi dan kemudahan penggunaan pribadi. Pastikan selalu melakukan pencadangan (<em>backup</em>) data penting sebelum menerapkan perubahan sistem pada perangkat Anda.</p>
 
           <div class="contact-card">
-            <strong>Kontak & Saluran Resmi:</strong>
+            <strong>Kontak &amp; Saluran Resmi:</strong>
             <ul style="margin-top: 8px; margin-bottom: 0;">
+              <li><strong>Blog Utama:</strong> <a href="https://logpas.blogspot.com/" target="_blank" rel="noopener">logpas.blogspot.com</a></li>
+              <li><strong>GitHub:</strong> <a href="https://github.com/logpasgh" target="_blank" rel="noopener">github.com/logpasgh</a></li>
+              <li><strong>YouTube:</strong> Logpas Channel</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <!-- Sidebar Otomatis -->
+    <aside class="sidebar">
+      <div class="widget">
+        <h3 class="widget-title">Label / Kategori</h3>
+        <ul class="label-list" id="tag-list"></ul>
+      </div>
+
+      <div class="widget">
+        <h3 class="widget-title">Entri Terbaru</h3>
+        <ul class="popular-posts" id="recent-list"></ul>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Footer -->
+  <footer class="blog-footer">
+    <div class="container">
+      <p>&copy; 2026 <strong>Logpas</strong>. Ditenagai oleh GitHub Pages &amp; Blogger Sync.</p>
+      <div class="visitor-badge" id="visitor-count">👁️ Memuat kunjungan...</div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
