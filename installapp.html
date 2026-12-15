@@ -3,77 +3,27 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dampak Jika Aplikasi Dasar & Utilitas Tidak Tersedia di Windows Lite — Logpas</title>
+  <title>Dampak Jika Aplikasi Dasar &amp; Utilitas Tidak Tersedia di Windows Lite — Logpas</title>
+  <link rel="icon" type="image/png" href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhBnKaVTin0DUsuNCyG2ba-cVVnc6FjnCR8J_aCpuqznE_tSnyqECA2VZuV_UsgY_VoprRBlIDj2TohDI_yq23-9ld4JP6fO7gG4ZXRm2oaeCOaoXMPaXj-6bQ3F8c8BXjowMxqwqGhCz53_I-Jw0ERqS7DejfBzjlpR9luYPBT14Phdhblm4djIngZ/s512/logpasico+3.png">
   <link rel="stylesheet" href="style.css">
   <style>
-    .post-body {
-      color: #334155;
-      font-size: 15.5px;
-      line-height: 1.75;
-    }
-    .post-body h3 {
-      color: #1e293b;
-      margin: 24px 0 12px;
-      font-size: 18px;
-    }
-    .post-body p {
-      margin-bottom: 14px;
-    }
-    .post-body ul {
-      margin: 0 0 16px 22px;
-    }
-    .post-body li {
-      margin-bottom: 8px;
-    }
-    .post-body code {
-      background-color: #f1f5f9;
-      color: #0f172a;
-      padding: 2px 6px;
-      border-radius: 4px;
-      font-family: Consolas, Monaco, monospace;
-      font-size: 13.5px;
-    }
-    /* Styling Tabel Responsif */
     .table-responsive {
       width: 100%;
       overflow-x: auto;
-      margin: 18px 0 22px;
-      border: 1px solid #e2e8f0;
+      margin: 16px 0 22px;
       border-radius: 6px;
     }
-    .app-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 14.5px;
-      text-align: left;
-    }
-    .app-table th {
-      background-color: #1e293b;
-      color: #ffffff;
-      padding: 12px 14px;
-      font-weight: 600;
-    }
-    .app-table td {
-      padding: 12px 14px;
-      border-bottom: 1px solid #e2e8f0;
-      vertical-align: top;
-    }
-    .app-table tr:nth-child(even) {
-      background-color: #f8fafc;
-    }
-    .app-table tr:last-child td {
-      border-bottom: none;
-    }
-    /* Kotak Tips Solusi */
     .tip-box {
-      background: #f0f9ff;
-      border-left: 4px solid #0d6efd;
+      background: var(--bg-box);
+      border: 1px solid var(--border-color);
+      border-left: 4px solid var(--accent);
       padding: 16px 18px;
       margin: 20px 0;
       border-radius: 0 6px 6px 0;
     }
     .tip-box h4 {
-      color: #0369a1;
+      color: var(--text-heading);
+      margin-top: 0;
       margin-bottom: 8px;
       font-size: 16px;
     }
@@ -83,7 +33,7 @@
     .post-footer-nav {
       margin-top: 28px;
       padding-top: 16px;
-      border-top: 1px solid #e2e8f0;
+      border-top: 1px solid var(--border-color);
       display: flex;
       justify-content: space-between;
       flex-wrap: wrap;
@@ -99,9 +49,14 @@
     <div class="container">
       <div class="header-inner">
         <div>
-          <h1 class="blog-title"><a href="index.html">Logpas</a></h1>
-          <p class="blog-desc">Catatan Teknologi, Software Windows, Linux & Utilitas Sistem</p>
+          <h1 class="blog-title">
+            <a href="index.html">
+              <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhBnKaVTin0DUsuNCyG2ba-cVVnc6FjnCR8J_aCpuqznE_tSnyqECA2VZuV_UsgY_VoprRBlIDj2TohDI_yq23-9ld4JP6fO7gG4ZXRm2oaeCOaoXMPaXj-6bQ3F8c8BXjowMxqwqGhCz53_I-Jw0ERqS7DejfBzjlpR9luYPBT14Phdhblm4djIngZ/s512/logpasico+3.png" alt="Logpas Logo" class="blog-logo">
+            </a>
+          </h1>
+          <p class="blog-desc">Catatan Teknologi, Software Windows, Linux &amp; Utilitas Sistem</p>
         </div>
+        <button id="theme-toggle" class="theme-toggle-btn">🌙 Dark Mode</button>
       </div>
     </div>
     <nav class="blog-nav">
@@ -110,7 +65,7 @@
           <li><a href="index.html">Beranda</a></li>
           <li><a href="index.html">Windows</a></li>
           <li><a href="index.html">Linux</a></li>
-          <li><a href="index.html" class="active">Software & Tools</a></li>
+          <li><a href="index.html" class="active">Software &amp; Tools</a></li>
           <li><a href="about.html">Tentang</a></li>
         </ul>
       </div>
@@ -119,27 +74,26 @@
 
   <!-- Konten Artikel + Sidebar -->
   <div class="container main-wrapper">
-    
-    <!-- Kolom Artikel -->
     <main>
       <article class="post-card">
         <div class="post-meta">
-          <span class="post-label">Software & Tools</span>
-          <span class="post-label" style="margin-left:4px;">App Install</span>
-          • <span>15 Desember 2026</span> • <span>Oleh Admin Logpas</span>
+          <span class="post-label">Software &amp; Tools</span>
+          <span class="post-label">App Install</span>
+          <span>• 15 Desember 2026</span>
+          <span>• Oleh Admin Logpas</span>
+          <span class="reading-time-badge">⏱️ 4 mnt baca</span>
         </div>
 
         <h1 class="post-title" style="font-size: 24px; margin-bottom: 16px;">
-          Dampak Jika Aplikasi Dasar & Utilitas Tidak Tersedia di Windows (Lite / Custom ISO)
+          Dampak Jika Aplikasi Dasar &amp; Utilitas Tidak Tersedia di Windows (Lite / Custom ISO)
         </h1>
 
         <div class="post-body">
           <p>Jika Windows tidak memiliki aplikasi bawaan maupun pihak ketiga untuk kategori utilitas dasar (kondisi yang sering terjadi pada Windows versi <em>Lite</em> atau <em>Custom ISO</em> seperti Tiny11, Ghost Spectre, atau edisi Windows N/KN), sistem operasi tetap bisa menyala dan berjalan normal, tetapi sebagian besar aktivitas harian akan lumpuh hingga Anda menginstal aplikasi penggantinya.</p>
 
-          <p>Berikut dampak spesifik jika masing-masing fungsi tersebut tidak tersedia:</p>
-
+          <h3>Daftar Dampak Jika Utilitas Tidak Tersedia</h3>
           <div class="table-responsive">
-            <table class="app-table">
+            <table>
               <thead>
                 <tr>
                   <th style="width: 22%;">Komponen / Aplikasi</th>
@@ -207,21 +161,49 @@
             </table>
           </div>
 
+          <h3>Solusi Instalasi Cepat via Terminal (Winget)</h3>
           <div class="tip-box">
-            <h4>Solusi Cepat Saat Browser Tidak Tersedia:</h4>
-            <p style="margin-bottom: 8px;">Jika Windows Custom ISO tidak menyertakan browser sama sekali, gunakan <strong>Command Prompt (CMD)</strong> atau <strong>PowerShell</strong> dengan perintah <code>winget</code> untuk menginstal aplikasi esensial langsung dari terminal:</p>
+            <h4>Instal Aplikasi Pengganti Tanpa Browser:</h4>
+            <p style="margin-bottom: 8px;">Jika Windows Custom ISO tidak menyertakan browser sama sekali, klik perintah di bawah ini untuk menyalinnya lalu jalankan di <strong>Command Prompt (CMD)</strong> atau <strong>PowerShell</strong>:</p>
             <ul>
-              <li><code>winget install 7zip.7zip</code> (Archive Viewer)</li>
-              <li><code>winget install VideoLAN.VLC</code> (Audio &amp; Video Player)</li>
-              <li><code>winget install Mozilla.Firefox</code> atau <code>Google.Chrome</code> (Browser)</li>
-              <li><code>winget install SumatraPDF.SumatraPDF</code> (PDF Viewer ringan)</li>
+              <li><code>winget install 7zip.7zip</code> — Archive Viewer</li>
+              <li><code>winget install VideoLAN.VLC</code> — Audio &amp; Video Player</li>
+              <li><code>winget install Mozilla.Firefox</code> — Web Browser</li>
+              <li><code>winget install SumatraPDF.SumatraPDF</code> — PDF Viewer Ringan</li>
+              <li><code>winget install xanderfrangos.twinkletray</code> — Pengatur Kecerahan Layar Monitor</li>
             </ul>
           </div>
         </div>
 
-        <!-- Navigasi Bawah Artikel -->
         <div class="post-footer-nav">
           <a href="index.html">&larr; Kembali ke Beranda</a>
           <span>Label: <a href="index.html">Software &amp; Tools</a>, <a href="index.html">App Install</a></span>
         </div>
       </article>
+    </main>
+
+    <!-- Sidebar Otomatis -->
+    <aside class="sidebar">
+      <div class="widget">
+        <h3 class="widget-title">Label / Kategori</h3>
+        <ul class="label-list" id="tag-list"></ul>
+      </div>
+
+      <div class="widget">
+        <h3 class="widget-title">Entri Terbaru</h3>
+        <ul class="popular-posts" id="recent-list"></ul>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Footer -->
+  <footer class="blog-footer">
+    <div class="container">
+      <p>&copy; 2026 <strong>Logpas</strong>. Ditenagai oleh GitHub Pages &amp; Blogger Sync.</p>
+      <div class="visitor-badge" id="visitor-count">👁️ Memuat kunjungan...</div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
