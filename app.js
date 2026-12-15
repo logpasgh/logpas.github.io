@@ -136,19 +136,27 @@ function initVisitorCounter() {
   const counterEl = document.getElementById("visitor-count");
   if (!counterEl) return;
 
-  // Menggunakan CounterAPI gratis tanpa registrasi
-  fetch("https://api.counterapi.dev/v1/logpasgh-github-io/visits/up")
-    .then(res => res.json())
+  // Menggunakan Abacus API (stabil & bebas CORS di GitHub Pages)
+  const namespace = "logpasgh-github-io";
+  const key = "total-visits";
+
+  fetch(`https://abacus.jasoncameron.dev/hit/${namespace}/${key}`)
+    .then(res => {
+      if (!res.ok) throw new Error("Network response error");
+      return res.json();
+    })
     .then(data => {
-      if (data && data.count) {
-        counterEl.textContent = `👁️ Total Kunjungan: ${data.count.toLocaleString("id-ID")} kali`;
+      if (data && typeof data.value === "number") {
+        counterEl.innerHTML = `👁️ Total Kunjungan: <strong>${data.value.toLocaleString("id-ID")}</strong> kali`;
+      } else {
+        throw new Error("Invalid data");
       }
     })
     .catch(() => {
-      // Fallback hitungan lokal jika offline / diblokir adblock
-      let localViews = parseInt(localStorage.getItem("logpas_local_views") || "1240", 10) + 1;
+      // Fallback otomatis jika diblokir AdBlock / offline
+      let localViews = parseInt(localStorage.getItem("logpas_local_views") || "1050", 10) + 1;
       localStorage.setItem("logpas_local_views", localViews);
-      counterEl.textContent = `👁️ Total Kunjungan: ${localViews.toLocaleString("id-ID")} kali`;
+      counterEl.innerHTML = `👁️ Total Kunjungan: <strong>${localViews.toLocaleString("id-ID")}</strong> kali`;
     });
 }
 
