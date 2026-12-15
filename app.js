@@ -4,7 +4,7 @@
 const BLOGGER_URL = "https://logpas.blogspot.com";
 const POSTS_PER_PAGE = 5; // Jumlah artikel per halaman (Paginasi Otomatis)
 
-// Kosongkan agar semua artikel diambil otomatis dari Blogger
+// Kosongkan agar semua artikel diambil otomatis dari data.json & Blogger
 const LOCAL_POSTS = [];
 
 let ALL_POSTS = [...LOCAL_POSTS];
@@ -139,50 +139,73 @@ function initVisitorCounter() {
 }
 
 // ==========================================
-// 6. SINKRONISASI FEED EKSTERNAL BLOGGER (JSONP)
+// 6. SINKRONISASI DATA.JSON LOKAL & FEED BLOGGER
 // ==========================================
-function loadBloggerFeed(callback) {
-  window.handleBloggerFeed = function (data) {
-    if (data && data.feed && data.feed.entry) {
-      const bloggerPosts = data.feed.entry.map((entry, index) => {
-        const title = entry.title.$t;
-        const content = entry.content ? entry.content.$t : (entry.summary ? entry.summary.$t : "");
-        const plainSnippet = content.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim().slice(0, 185) + "...";
-        const published = new Date(entry.published.$t).toLocaleDateString("id-ID", {
-          day: "numeric", month: "long", year: "numeric"
+function loadLocalJsonData() {
+  return fetch("data.json?v=" + Date.now())
+    .then(res => {
+      if (!res.ok) return [];
+      return res.json();
+    })
+    .then(jsonPosts => {
+      if (Array.isArray(jsonPosts)) {
+        const existingTitles = new Set(ALL_POSTS.map(p => p.title.toLowerCase()));
+        jsonPosts.forEach(jp => {
+          if (!existingTitles.has(jp.title.toLowerCase())) {
+            ALL_POSTS.push(jp);
+          }
         });
-        const author = entry.author && entry.author[0] ? entry.author[0].name.$t : "Admin Logpas";
-        const tags = entry.category ? entry.category.map(c => c.term) : ["Blog"];
-        const altLink = entry.link.find(l => l.rel === "alternate");
-        const postSlug = altLink ? altLink.href.split("/").pop().replace(".html", "") : `blogger-${index}`;
+      }
+    })
+    .catch(() => {
+      // Abaikan jika data.json belum dibuat atau kosong
+    });
+}
 
-        return {
-          id: postSlug,
-          title: title,
-          date: published,
-          author: author,
-          tags: tags,
-          url: `post.html?id=${encodeURIComponent(postSlug)}`,
-          snippet: plainSnippet,
-          content: content,
-          source: "blogger"
-        };
-      });
+function loadBloggerFeed(callback) {
+  loadLocalJsonData().finally(() => {
+    window.handleBloggerFeed = function (data) {
+      if (data && data.feed && data.feed.entry) {
+        const bloggerPosts = data.feed.entry.map((entry, index) => {
+          const title = entry.title.$t;
+          const content = entry.content ? entry.content.$t : (entry.summary ? entry.summary.$t : "");
+          const plainSnippet = content.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim().slice(0, 185) + "...";
+          const published = new Date(entry.published.$t).toLocaleDateString("id-ID", {
+            day: "numeric", month: "long", year: "numeric"
+          });
+          const author = entry.author && entry.author[0] ? entry.author[0].name.$t : "Admin Logpas";
+          const tags = entry.category ? entry.category.map(c => c.term) : ["Blog"];
+          const altLink = entry.link.find(l => l.rel === "alternate");
+          const postSlug = altLink ? altLink.href.split("/").pop().replace(".html", "") : `blogger-${index}`;
 
-      const existingTitles = new Set(ALL_POSTS.map(p => p.title.toLowerCase()));
-      bloggerPosts.forEach(bp => {
-        if (!existingTitles.has(bp.title.toLowerCase())) {
-          ALL_POSTS.push(bp);
-        }
-      });
-    }
-    if (callback) callback();
-  };
+          return {
+            id: postSlug,
+            title: title,
+            date: published,
+            author: author,
+            tags: tags,
+            url: `post.html?id=${encodeURIComponent(postSlug)}`,
+            snippet: plainSnippet,
+            content: content,
+            source: "blogger"
+          };
+        });
 
-  const script = document.createElement("script");
-  script.src = `${BLOGGER_URL}/feeds/posts/default?alt=json-in-script&max-results=50&callback=handleBloggerFeed`;
-  script.onerror = () => { if (callback) callback(); };
-  document.body.appendChild(script);
+        const existingTitles = new Set(ALL_POSTS.map(p => p.title.toLowerCase()));
+        bloggerPosts.forEach(bp => {
+          if (!existingTitles.has(bp.title.toLowerCase())) {
+            ALL_POSTS.push(bp);
+          }
+        });
+      }
+      if (callback) callback();
+    };
+
+    const script = document.createElement("script");
+    script.src = `${BLOGGER_URL}/feeds/posts/default?alt=json-in-script&max-results=50&callback=handleBloggerFeed`;
+    script.onerror = () => { if (callback) callback(); };
+    document.body.appendChild(script);
+  });
 }
 
 // ==========================================
@@ -402,12 +425,10 @@ function buildRelatedPostsHtml(currentPost) {
   const others = ALL_POSTS.filter(p => p.id !== currentPost.id);
   if (others.length === 0) return "";
 
-  // Prioritaskan artikel dengan tag yang sama
   let related = others.filter(p =>
     p.tags.some(t => currentPost.tags.some(ct => ct.toLowerCase() === t.toLowerCase()))
   );
 
-  // Lengkapi dengan artikel terbaru lain jika kurang dari 3
   if (related.length < 3) {
     const existingIds = new Set(related.map(r => r.id));
     others.forEach(o => {
@@ -479,13 +500,13 @@ function renderSinglePostPage() {
   const bodyEl = document.getElementById("post-content-body");
   generateAutoTOC(bodyEl);
   initCopyButtons(bodyEl);
+  initAutoWebP(bodyEl);
 }
 
 // ==========================================
 // 11. READING PROGRESS BAR & TOMBOL BACK TO TOP
 // ==========================================
 function initReadingProgressAndBackToTop() {
-  // Buat Reading Progress Bar di paling atas layar
   const progressBar = document.createElement("div");
   progressBar.id = "logpas-reading-progress";
   progressBar.style.cssText = `
@@ -500,7 +521,6 @@ function initReadingProgressAndBackToTop() {
   `;
   document.body.appendChild(progressBar);
 
-  // Buat Tombol Back to Top di pojok kanan bawah
   const backBtn = document.createElement("button");
   backBtn.id = "logpas-back-to-top";
   backBtn.title = "Kembali ke Atas";
@@ -528,7 +548,6 @@ function initReadingProgressAndBackToTop() {
   backBtn.onclick = () => window.scrollTo({ top: 0, behavior: "smooth" });
   document.body.appendChild(backBtn);
 
-  // Event Scroll untuk update progress bar & visibilitas tombol Back to Top
   window.addEventListener("scroll", () => {
     const scrollTop = window.scrollY || document.documentElement.scrollTop;
     const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
@@ -682,10 +701,48 @@ function showAdBlockModal() {
 }
 
 // ==========================================
+// 13. AUTO-OPTIMASI GAMBAR KE WEBP & LAZY LOAD
+// ==========================================
+function convertBloggerUrlToWebP(url) {
+  if (!url || (!url.includes("googleusercontent.com") && !url.includes("blogspot.com"))) {
+    return url;
+  }
+  if (url.includes("-rw/")) return url;
+  return url.replace(/\/([swh]\d+[^/]*)\//, "/$1-rw/");
+}
+
+function initAutoWebP(rootElement = document) {
+  const canvas = document.createElement("canvas");
+  const supportsWebP = canvas.toDataURL && canvas.toDataURL("image/webp").indexOf("data:image/webp") === 0;
+  if (!supportsWebP) return;
+
+  const images = rootElement.querySelectorAll("img");
+  images.forEach(img => {
+    const originalSrc = img.getAttribute("src");
+    if (!originalSrc) return;
+
+    if (!img.hasAttribute("loading") && !img.classList.contains("blog-logo")) {
+      img.setAttribute("loading", "lazy");
+      img.setAttribute("decoding", "async");
+    }
+
+    const webpSrc = convertBloggerUrlToWebP(originalSrc);
+    if (webpSrc !== originalSrc) {
+      img.onerror = function () {
+        this.onerror = null;
+        this.src = originalSrc;
+      };
+      img.src = webpSrc;
+    }
+  });
+}
+
+// ==========================================
 // INISIALISASI SAAT HALAMAN DIMUAT
 // ==========================================
 document.addEventListener("DOMContentLoaded", () => {
   initTheme();
+  initAutoWebP(document);
   initReadingProgressAndBackToTop();
   initAntiAdBlock();
   initVisitorCounter();
@@ -696,10 +753,11 @@ document.addEventListener("DOMContentLoaded", () => {
   if (staticBody && !document.getElementById("dynamic-article")) {
     generateAutoTOC(staticBody);
     initCopyButtons(staticBody);
+    initAutoWebP(staticBody);
     staticBody.insertAdjacentHTML("afterend", buildShareButtonsHtml(document.title, window.location.href));
   }
 
-  // Tarik feed Blogger otomatis lalu render beranda & halaman artikel
+  // Tarik data.json lokal & feed Blogger otomatis lalu render beranda & halaman artikel
   loadBloggerFeed(() => {
     renderHomePosts(ALL_POSTS, 1);
     renderSidebarWidgets();
