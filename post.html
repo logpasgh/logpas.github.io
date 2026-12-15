@@ -3,124 +3,61 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mengenal Fungsi DirectX, .NET Runtime, dan Visual C++ — Logpas</title>
+  <title>Membaca Artikel — Logpas</title>
+  <link rel="icon" type="image/png" href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhBnKaVTin0DUsuNCyG2ba-cVVnc6FjnCR8J_aCpuqznE_tSnyqECA2VZuV_UsgY_VoprRBlIDj2TohDI_yq23-9ld4JP6fO7gG4ZXRm2oaeCOaoXMPaXj-6bQ3F8c8BXjowMxqwqGhCz53_I-Jw0ERqS7DejfBzjlpR9luYPBT14Phdhblm4djIngZ/s512/logpasico+3.png">
   <link rel="stylesheet" href="style.css">
-  <style>
-    /* Tambahan style khusus untuk isi artikel */
-    .post-body {
-      color: #334155;
-      font-size: 15.5px;
-      line-height: 1.75;
-    }
-    .post-body h3 {
-      color: #1e293b;
-      margin: 22px 0 10px;
-      font-size: 18px;
-    }
-    .post-body p {
-      margin-bottom: 14px;
-    }
-    .post-body ul {
-      margin: 0 0 16px 22px;
-    }
-    .post-body li {
-      margin-bottom: 6px;
-    }
-    .info-box {
-      background: #f8fafc;
-      border-left: 4px solid #0d6efd;
-      padding: 14px 16px;
-      margin: 18px 0;
-      border-radius: 0 6px 6px 0;
-    }
-    .download-box {
-      background: #f0f9ff;
-      border: 1px solid #bae6fd;
-      border-radius: 6px;
-      padding: 16px;
-      margin: 20px 0;
-      text-align: center;
-    }
-    .btn-download {
-      display: inline-block;
-      background-color: #0d6efd;
-      color: #ffffff !important;
-      padding: 10px 20px;
-      border-radius: 5px;
-      font-weight: 600;
-      margin-top: 8px;
-      text-decoration: none !important;
-    }
-    .btn-download:hover {
-      background-color: #0b5ed7;
-    }
-    .post-footer-nav {
-      margin-top: 28px;
-      padding-top: 16px;
-      border-top: 1px solid #e2e8f0;
-      display: flex;
-      justify-content: space-between;
-      font-size: 14px;
-    }
-  </style>
 </head>
 <body>
 
-  <!-- Header & Navigasi -->
   <header class="blog-header">
     <div class="container">
       <div class="header-inner">
         <div>
-          <h1 class="blog-title"><a href="index.html">Logpas</a></h1>
+          <h1 class="blog-title">
+            <a href="index.html">
+              <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhBnKaVTin0DUsuNCyG2ba-cVVnc6FjnCR8J_aCpuqznE_tSnyqECA2VZuV_UsgY_VoprRBlIDj2TohDI_yq23-9ld4JP6fO7gG4ZXRm2oaeCOaoXMPaXj-6bQ3F8c8BXjowMxqwqGhCz53_I-Jw0ERqS7DejfBzjlpR9luYPBT14Phdhblm4djIngZ/s512/logpasico+3.png" alt="Logpas Logo" class="blog-logo">
+            </a>
+          </h1>
           <p class="blog-desc">Catatan Teknologi, Software Windows, Linux & Utilitas Sistem</p>
         </div>
+        <button id="theme-toggle" class="theme-toggle-btn">🌙 Dark Mode</button>
       </div>
     </div>
     <nav class="blog-nav">
       <div class="container">
         <ul>
           <li><a href="index.html">Beranda</a></li>
-          <li><a href="index.html#windows" class="active">Windows</a></li>
-          <li><a href="index.html#linux">Linux</a></li>
-          <li><a href="index.html#software">Software & Tools</a></li>
-          <li><a href="index.html#about">Tentang</a></li>
+          <li><a href="about.html">Tentang</a></li>
         </ul>
       </div>
     </nav>
   </header>
 
-  <!-- Konten Artikel + Sidebar -->
   <div class="container main-wrapper">
-    
-    <!-- Area Artikel Penuh -->
-    <main>
-      <article class="post-card">
-        <div class="post-meta">
-          <span class="post-label">Windows</span> • <span>15 Desember 2026</span> • <span>Oleh Admin Logpas</span>
-        </div>
-        <h1 class="post-title" style="font-size: 24px; margin-bottom: 16px;">
-          Mengenal Fungsi DirectX, .NET Runtime, dan Visual C++ Redistributable
-        </h1>
+    <main id="dynamic-article">
+      <div class="post-card"><p>Memuat isi artikel...</p></div>
+    </main>
 
-        <div class="post-body">
-          <p>Pada instalasi Windows versi <em>lite</em> atau hasil modifikasi ringan, komponen pustaka sistem (runtime) sering kali tidak disertakan secara bawaan. Meskipun sistem tetap bisa berjalan normal untuk tugas ringan, banyak aplikasi pihak ketiga dan game akan memunculkan pesan error seperti <code>d3dx9_43.dll is missing</code> atau <code>VCRUNTIME140.dll was not found</code>.</p>
+    <aside class="sidebar">
+      <div class="widget">
+        <h3 class="widget-title">Label / Kategori</h3>
+        <ul class="label-list" id="tag-list"></ul>
+      </div>
 
-          <div class="info-box">
-            <strong>Catatan:</strong> Menginstal paket runtime tidak akan membebani kinerja RAM secara signifikan karena komponen ini hanya dipanggil saat aplikasi yang membutuhkannya dibuka.
-          </div>
+      <div class="widget">
+        <h3 class="widget-title">Entri Terbaru</h3>
+        <ul class="popular-posts" id="recent-list"></ul>
+      </div>
+    </aside>
+  </div>
 
-          <h3>1. DirectX End-User Runtime</h3>
-          <p>Bertanggung jawab menangani pemrosesan grafis 2D/3D, audio, serta perangkat input pada game dan aplikasi multimedia berbasis Windows.</p>
+  <footer class="blog-footer">
+    <div class="container">
+      <p>&copy; 2026 <strong>Logpas</strong>. Ditenagai oleh GitHub Pages.</p>
+      <div class="visitor-badge" id="visitor-count">👁️ Memuat kunjungan...</div>
+    </div>
+  </footer>
 
-          <h3>2. Microsoft Visual C++ Redistributable</h3>
-          <p>Kumpulan pustaka standar bagi aplikasi yang dibangun menggunakan bahasa pemrograman C++ di Visual Studio. Setiap aplikasi bisa membutuhkan versi tahun yang berbeda (mulai dari 2005, 2008, 2010, hingga 2015–2022).</p>
-
-          <h3>3. .NET Framework & .NET Runtime</h3>
-          <p>Fondasi utama untuk menjalankan perangkat lunak modern berbasis C# maupun utilitas sistem Windows yang memerlukan kerangka kerja .NET.</p>
-
-          <h3>Cara Instal Cepat via Terminal (Winget)</h3>
-          <p>Kamu bisa memasang komponen tersebut secara otomatis melalui Command Prompt atau PowerShell tanpa perlu mengunduh satu per satu:</p>
-          <ul>
-            <li><code>winget install Microsoft.DirectX</code></li>
-            <li><code>winget install Microsoft.VCRedist.2015+.x64</code></li>
-            <li><code>winget install Microsoft.DotNet.
+  <script src="app.js"></script>
+</body>
+</html>
